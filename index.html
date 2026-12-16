@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Veilmap: 3D Conspiracy Theory Globe</title>
+<meta name="description" content="Veilmap is a 3D globe of famous conspiracy theories. Zoom in, see what people believe, check what is confirmed, listen as a story or research it yourself. English, Hindi, Hinglish, Korean, Spanish.">
+<meta name="claude:search" content="Veilmap is a mobile-friendly 3D globe of famous conspiracy theories such as Area 51, MKUltra and the Moon landing. Each theory shows what people believe and whether it is confirmed, unconfirmed or debunked, with audio stories and research links. Languages: English, Hindi, Hinglish, Korean, Spanish.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a0f2c"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9e4d6;--fg:#161a2e;--paper:#f6f0dc;--mut:#5b5f73;--ln:#c9bf9f;--glow:#0d8f84;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a0f2c;--fg:#f1ead4;--paper:#171e47;--mut:#9aa0c0;--ln:#2d3668;--glow:#2ec4b6}}
+:root[data-theme=dark]{--bg:#0a0f2c;--fg:#f1ead4;--paper:#171e47;--mut:#9aa0c0;--ln:#2d3668;--glow:#2ec4b6}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Noto Sans Devanagari","Noto Sans KR",sans-serif;padding-bottom:84px}
+h1,h2{font-family:"Special Elite","Courier New",monospace;font-weight:400;margin:0}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px 4px}
+.brand{display:flex;align-items:center;gap:10px}.brand h1{font-size:25px;line-height:1.1}.brand small{display:block;color:var(--mut);font-size:12px;max-width:220px}
+button,select{font:inherit;color:inherit;cursor:pointer}
+select{border:2px solid var(--fg);background:var(--paper);border-radius:8px;padding:6px;min-height:44px}
+#gw{position:relative;overflow:hidden}#g canvas{display:block;margin:auto;touch-action:none}
+.lbl{position:absolute;left:0;top:0;transform:translate(-50%,-130%);border:1px solid var(--ln);background:#0a0f2ccc;color:#f1ead4;border-radius:12px;padding:3px 9px;font-size:12px;white-space:nowrap;min-height:28px}
+.lbl i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.zb{position:absolute;right:12px;display:flex;flex-direction:column;gap:6px;bottom:12px}
+.zb button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);background:var(--paper);font-size:22px}
+#hint{text-align:center;color:var(--mut);font-size:13px;margin:4px 16px}
+section{padding:0 0 8px}.pad{padding:8px 16px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:var(--paper);border:1px solid var(--ln);border-radius:6px 14px 6px 6px;padding:12px 14px;margin-bottom:10px}
+.st{font-family:"Special Elite",monospace;border:2px solid;border-radius:4px;padding:2px 8px;transform:rotate(-4deg);display:inline-block;font-size:14px}
+.bar{height:12px;border-radius:2px;background:var(--glow)}.bw{background:var(--ln);border-radius:2px;margin:4px 0 14px}
+footer{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--paper);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}
+footer button{flex:1;border:0;background:none;padding:12px;font-size:22px;min-height:56px}footer button.on{background:var(--bg)}
+#cd{position:fixed;left:0;right:0;bottom:56px;max-height:72vh;overflow:auto;background:var(--paper);border-top:3px solid var(--glow);border-radius:18px 18px 0 0;padding:16px 18px 20px;z-index:5;box-shadow:0 -8px 30px #0006}
+#cd h2{font-size:23px}#cd h3{margin:14px 0 2px;font-size:15px;color:var(--mut)}#cd p{margin:0}
+#x{float:right;border:0;background:none;font-size:28px;min-width:44px;min-height:44px}
+.ban{height:84px;border-radius:10px;margin-bottom:10px;display:flex;align-items:center;justify-content:center;font-size:52px;background:radial-gradient(circle at 30% 30%,#2ec4b655,#0a0f2c)}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.act button,.act a{border:1px solid var(--fg);border-radius:20px;padding:9px 14px;background:none;text-decoration:none;color:inherit;min-height:44px;display:inline-flex;align-items:center}
+.act .go{background:var(--glow);color:#06121a;border-color:var(--glow)}
+.hero{text-align:center;padding:22px 8px}.hero h2{font-size:34px;margin-top:8px}.hero p{max-width:440px;margin:10px auto;color:var(--mut)}
+.nm{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}.nm span{border:1px solid var(--ln);border-radius:20px;padding:4px 12px;background:var(--paper)}
+input{font:inherit;flex:1;min-width:0;border:2px solid var(--fg);background:var(--paper);color:inherit;border-radius:8px;padding:8px 12px;min-height:44px}
+</style></head><body>
+<header><div class="brand"><span id="lg"></span><div><h1 id="nm"></h1><small id="tg"></small></div></div><select id="ls" aria-label="Language"></select></header>
+<section id="s0"><div id="gw"><div id="g"></div><div id="lw"></div><div class="zb"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button></div></div><p id="hint"></p></section>
+<section id="s1" class="pad" hidden></section>
+<section id="s2" class="pad" hidden></section>
+<section id="s3" class="pad" hidden></section>
+<section id="s4" class="pad" hidden><h2 id="dt"></h2><div class="act"><input id="q" type="search"><button id="qb" class="go" aria-label="Search">🔍</button></div><div id="do" style="margin-top:12px"></div></section>
+<div id="cd" hidden></div>
+<footer><button data-t="0" class="on" aria-label="Globe">🌍</button><button data-t="1" aria-label="Files">📁</button><button data-t="2" aria-label="Charts">📊</button><button data-t="3" aria-label="About">ℹ️</button><button data-t="4" aria-label="Discover">🔭</button></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=id=>document.getElementById(id),sp=s=>s.split("|");
+const LN=["English","हिन्दी","Hinglish","한국어","Español"],VL=["en-US","hi-IN","en-IN","ko-KR","es-ES"];
+const NM=sp("Veilmap|वेलमैप|Veilmap|베일맵|Veilmap");
+const U={tg:"See what’s hidden. Judge with proof.|जो छुपा है उसे देखो। सबूत से परखो।|Jo hidden hai wo dekho. Proof se judge karo.|숨겨진 것을 보고, 증거로 판단하세요.|Mira lo oculto. Juzga con pruebas.",
+hint:"Drag to spin. Pinch or +/− to zoom. Tap a name.|घुमाओ। ज़ूम करो। नाम पर टैप करो।|Drag karo. Zoom karo. Naam par tap karo.|돌리고, 확대하고, 이름을 탭하세요.|Gira, haz zoom y toca un nombre.",
+bel:"What people believe|लोग क्या मानते हैं|Log kya maante hain|사람들이 믿는 것|Lo que la gente cree",
+tru:"Is it true?|क्या यह सच है?|Kya ye sach hai?|사실일까?|¿Es verdad?",
+ls:"Listen as a story|कहानी सुनो|Story suno|이야기로 듣기|Escuchar",
+sp:"Stop|रोको|Ruko|중지|Parar",
+vd:"Watch videos|वीडियो देखो|Videos dekho|영상 보기|Ver vídeos",
+rs:"Research it|खुद रिसर्च करो|Khud research karo|직접 조사하기|Investigar",
+bz:"Estimated buzz|अनुमानित चर्चा|Estimated buzz|예상 화제도|Interés estimado",
+vc:"Verdicts|फैसले|Verdicts|판정|Veredictos",
+ab:"Veilmap turns the world’s biggest mysteries into a 3D map. Explore, listen, watch and research. Evidence always comes first.|Veilmap दुनिया के सबसे बड़े रहस्यों को 3D मैप बनाता है। देखो, सुनो और रिसर्च करो। सबूत सबसे पहले।|Veilmap duniya ke biggest mysteries ko 3D map banata hai. Dekho, suno aur research karo. Proof sabse pehle.|Veilmap은 세계의 큰 미스터리를 3D 지도로 보여줘요. 보고, 듣고, 조사하세요. 증거가 먼저예요.|Veilmap convierte los grandes misterios en un mapa 3D. Explora, escucha e investiga. Primero las pruebas."};
+Object.assign(U,{ds:"Discover more theories|और थ्योरीज़ खोजो|Aur theories khojo|더 많은 음모론 찾기|Descubre más teorías",sr:"Search any theory…|कोई भी थ्योरी खोजो…|Koi bhi theory search karo…|음모론 검색…|Busca cualquier teoría…",nr:"Not rated yet|अभी रेटिंग नहीं|Abhi rating nahi|미평가|Sin evaluar",wd:"From Wikipedia. Not verified by Veilmap, so cross-check.|विकिपीडिया से। Veilmap ने जांचा नहीं, खुद मिलाकर देखो।|Wikipedia se. Veilmap ne verify nahi kiya, khud cross-check karo.|위키백과 내용이며 Veilmap이 검증하지 않았어요. 교차 확인하세요.|De Wikipedia. Veilmap no lo verificó; contrasta la información."});
+for(const k in U)U[k]=sp(U[k]);
+const S={C:["#2f9e44",...sp("Confirmed|पुष्टि|Confirmed|사실 확인|Confirmado")],U:["#e8890c",...sp("Not confirmed yet|अभी पुष्टि नहीं|Abhi confirm nahi|아직 미확정|Sin confirmar")],X:["#e03144",...sp("Debunked|गलत साबित|Debunked|사실 아님|Desmentido")]};
+const D=[
+["🌕",28.5,-80.6,"X",95,"Moon Landing Hoax|चांद पर उतरना नकली?|Moon Landing Fake?|달 착륙 조작설|¿Alunizaje falso?","Many say Apollo 11 was filmed in a studio.|कई लोग कहते हैं Apollo 11 स्टूडियो में बना।|Kuch log kehte hain Apollo 11 studio me shoot hua.|일부는 아폴로 11호가 스튜디오에서 찍혔다고 말해요.|Algunos creen que el Apolo 11 se rodó en un estudio.","Debunked: moon rocks and tracking by other countries prove it was real.|गलत साबित: चांद की चट्टानें और दूसरे देशों की ट्रैकिंग इसे असली साबित करती हैं।|Debunked: moon rocks aur dusre deshon ki tracking proof hai ki ye real tha.|사실 아님: 월석과 타국의 추적 기록이 실제였음을 증명해요.|Desmentido: las rocas lunares y el rastreo de otros países prueban que fue real."],
+["👽",37.24,-115.8,"U",90,"Area 51|एरिया 51|Area 51|에어리어 51|Área 51","Aliens and UFOs are hidden in a secret Nevada base.|कई मानते हैं नेवादा के गुप्त बेस में एलियन छुपे हैं।|Log maante hain Nevada ke secret base me aliens hain.|네바다 비밀 기지에 외계인이 있다고 믿는 사람이 많아요.|Muchos creen que hay extraterrestres en una base secreta.","The base is real (CIA admitted in 2013). Aliens: not confirmed.|बेस असली है (CIA ने 2013 में माना)। एलियन: पुष्टि नहीं।|Base real hai (CIA ne 2013 me maana). Aliens: confirm nahi.|기지는 실제예요(CIA 2013년 인정). 외계인은 확인 안 됨.|La base existe (CIA 2013). Extraterrestres: sin confirmar."],
+["🧠",38.9,-77.04,"C",80,"MKUltra|एमके अल्ट्रा|MKUltra|MK울트라|MKUltra","The CIA secretly tested mind control on people.|CIA ने लोगों पर गुप्त माइंड-कंट्रोल टेस्ट किए।|CIA ne logon par secret mind-control test kiye.|CIA가 사람들에게 비밀 정신통제 실험을 했다는 설.|La CIA hizo experimentos secretos de control mental.","Confirmed: a real program, exposed in 1975. It never achieved true mind control.|पुष्टि: असली प्रोग्राम, 1975 में खुला। असली माइंड कंट्रोल नहीं हुआ।|Confirmed: real program tha, 1975 me expose hua. Asli mind control nahi hua.|사실: 1975년 폭로된 실제 프로그램. 진짜 정신통제는 못 이룸.|Confirmado: fue real, revelado en 1975. Nunca logró control mental real."],
+["💉",32.43,-85.7,"C",60,"Tuskegee Study|टस्केगी स्टडी|Tuskegee Study|터스키기 연구|Estudio Tuskegee","US doctors let Black men with syphilis go untreated.|अमेरिकी डॉक्टरों ने सिफलिस मरीजों का इलाज रोका।|US doctors ne syphilis patients ka ilaaj roka.|미국 의사들이 매독 환자 치료를 막았다는 설.|Médicos de EE.UU. dejaron sin tratar a hombres con sífilis.","Confirmed: ran 1932–1972; the US government apologized in 1997.|पुष्टि: 1932–1972 चला; 1997 में सरकार ने माफी मांगी।|Confirmed: 1932–1972 chala; 1997 me sarkar ne maafi maangi.|사실: 1932~1972년 진행, 1997년 정부 공식 사과.|Confirmado: 1932–1972; el gobierno pidió perdón en 1997."],
+["🧊",-77,0,"X",70,"Flat Earth|चपटी धरती|Flat Earth|지구 평면설|Tierra plana","Earth is flat and edged by an ice wall.|धरती चपटी है और बर्फ की दीवार से घिरी है।|Earth flat hai aur ice wall se ghiri hai.|지구는 평평하고 얼음벽으로 둘러싸여 있다는 설.|La Tierra es plana y rodeada de un muro de hielo.","Debunked: satellites, time zones and ships over the horizon show a globe.|गलत साबित: सैटेलाइट, टाइम ज़ोन और क्षितिज पर जहाज गोला साबित करते हैं।|Debunked: satellite, time zone aur horizon par ships globe prove karte hain.|사실 아님: 위성, 시간대, 수평선 너머 배가 구형임을 보여줘요.|Desmentido: satélites, husos horarios y barcos prueban que es esférica."],
+["📡",30.6,114.3,"X",85,"5G and COVID|5G और कोविड|5G aur COVID|5G와 코로나|5G y COVID","5G towers spread or caused COVID-19.|5G टावर कोविड फैलाते हैं।|5G towers COVID phailate hain.|5G 기지국이 코로나를 퍼뜨린다는 설.|Las antenas 5G propagan la COVID-19.","Debunked: viruses can’t travel on radio waves; COVID spread where no 5G exists.|गलत साबित: वायरस रेडियो तरंगों पर नहीं चलते; बिना 5G जगह भी फैला।|Debunked: virus radio waves par nahi chalte; bina 5G jagah bhi phaila.|사실 아님: 바이러스는 전파로 이동 못 하고 5G 없는 곳에도 퍼졌어요.|Desmentido: los virus no viajan por ondas de radio."],
+["🎯",32.78,-96.8,"U",92,"JFK Assassination|JFK की हत्या|JFK Assassination|케네디 암살|Asesinato de JFK","Oswald did not act alone.|ओसवाल्ड अकेला नहीं था।|Oswald akela nahi tha.|오스왈드 단독범행이 아니라는 설.|Oswald no actuó solo.","Not confirmed: official findings say lone gunman, but doubts remain.|पुष्टि नहीं: आधिकारिक रिपोर्ट अकेला हमलावर कहती है, पर शक बाकी है।|Confirm nahi: official report lone gunman kehti hai, par doubts hain.|미확정: 공식 결론은 단독범이나 의혹이 남아 있어요.|Sin confirmar: la versión oficial dice un solo tirador, pero hay dudas."],
+["🔺",25,-71,"X",75,"Bermuda Triangle|बरमूडा ट्रायंगल|Bermuda Triangle|버뮤다 삼각지대|Triángulo de las Bermudas","Ships and planes vanish there mysteriously.|यहां जहाज और विमान रहस्यमय ढंग से गायब होते हैं।|Yahan ships aur planes mysterious tarike se gayab hote hain.|배와 비행기가 신비롭게 사라진다는 설.|Barcos y aviones desaparecen misteriosamente.","Debunked: loss rates match other busy seas.|गलत साबित: नुकसान की दर बाकी व्यस्त समुद्रों जैसी है।|Debunked: loss rate baaki busy seas jaisi hai.|사실 아님: 사고율은 다른 붐비는 바다와 비슷해요.|Desmentido: la tasa de pérdidas es igual a otros mares."]
+].map(d=>({e:d[0],la:d[1],lo:d[2],v:d[3],p:d[4],n:sp(d[5]),b:sp(d[6]),t:sp(d[7])}));
+const LOGO=z=>`<svg width="${z}" height="${z}" viewBox="0 0 48 48" aria-label="Veilmap logo"><circle cx="24" cy="24" r="21" fill="#0a0f2c" stroke="#2ec4b6" stroke-width="2.5"/><ellipse cx="24" cy="24" rx="9" ry="21" fill="none" stroke="#4a5ab0" stroke-width="1.5"/><path d="M3 24h42M7 14h34M7 34h34" stroke="#4a5ab0" stroke-width="1.2"/><path d="M8 24q16-14 32 0q-16 14-32 0z" fill="#0a0f2c" stroke="#f1ead4" stroke-width="2"/><circle cx="24" cy="24" r="5" fill="#2ec4b6"/><circle cx="24" cy="24" r="2" fill="#0a0f2c"/></svg>`;
+let L=0,cur=-1,tab=0;
+$("ls").innerHTML=LN.map((n,i)=>`<option value="${i}">${n}</option>`).join("");
+$("ls").onchange=e=>{L=+e.target.value;render()};
+const st=v=>`<span class="st" style="color:${S[v][0]}">${S[v][L+1]}</span>`;
+function render(){
+$("lg").innerHTML=LOGO(40);$("q").placeholder=U.sr[L];$("dt").textContent=U.ds[L];$("nm").textContent=NM[L];$("tg").textContent=U.tg[L];$("hint").textContent=U.hint[L];
+D.forEach(t=>t.el.innerHTML=`<i style="background:${S[t.v][0]}"></i>${t.n[L]}`);
+$("s1").innerHTML=D.map((t,i)=>`<button class="row" onclick="openC(${i})"><span>${t.e} ${t.n[L]}</span>${st(t.v)}</button>`).join("");
+const bars=[...D].sort((a,b)=>b.p-a.p).map(t=>`<div>${t.e} ${t.n[L]} (${t.p})</div><div class="bw"><div class="bar" style="width:${t.p}%"></div></div>`).join("");
+const vc=Object.keys(S).map(k=>{const n=D.filter(t=>t.v==k).length;return `<div>${S[k][L+1]} (${n})</div><div class="bw"><div class="bar" style="width:${n/D.length*100}%;background:${S[k][0]}"></div></div>`}).join("");
+$("s2").innerHTML=`<h2>${U.bz[L]}</h2><div style="height:10px"></div>${bars}<h2>${U.vc[L]}</h2><div style="height:10px"></div>${vc}`;
+$("s3").innerHTML=`<div class="hero">${LOGO(96)}<h2>${NM[L]}</h2><p>${U.ab[L]}</p><div class="nm">${NM.filter((n,i,a)=>a.indexOf(n)==i).map(n=>`<span>${n}</span>`).join("")}</div><p>🌍 🎧 🎬 🔎</p></div>`;
+if(cur>=0)openC(cur);
+}
+function openC(i){cur=i;const t=D[i],q=encodeURIComponent(t.n[0]);$("cd").hidden=false;
+$("cd").innerHTML=`<button id="x" aria-label="Close" onclick="closeC()">×</button><div class="ban">${t.e}</div><h2>${t.n[L]}</h2><p style="margin:8px 0">${st(t.v)}</p><h3>${U.bel[L]}</h3><p>${t.b[L]}</p><h3>${U.tru[L]}</h3><p>${t.t[L]}</p><div class="act"><button class="go" onclick="say(${i})">🎧 ${U.ls[L]}</button><button onclick="speechSynthesis&&speechSynthesis.cancel()">⏹ ${U.sp[L]}</button><a href="https://www.youtube.com/results?search_query=${q}+explained" target="_blank" rel="noopener">🎬 ${U.vd[L]}</a><a href="https://en.wikipedia.org/w/index.php?search=${q}" target="_blank" rel="noopener">📖 Wikipedia</a><a href="https://www.google.com/search?q=${q}+evidence" target="_blank" rel="noopener">🔎 ${U.rs[L]}</a></div><div id="wk"></div>`;wk(t.n[0],$("wk"))}
+function closeC(){cur=-1;$("cd").hidden=true;window.speechSynthesis&&speechSynthesis.cancel()}
+const WL=["en","hi","en","ko","es"],esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function speak(x){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang=VL[L];u.rate=.95;speechSynthesis.speak(u)}
+function say(i){const t=D[i];speak(t.n[L]+". "+t.b[L]+" "+t.t[L])}
+async function wk(q,box){box.textContent="…";for(const l of [WL[L],"en"]){try{const j=await(await fetch(`https://${l}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrlimit=1&prop=extracts|pageimages&exintro=1&explaintext=1&exsentences=4&piprop=thumbnail&pithumbsize=600&format=json&origin=*`)).json(),p=j.query&&Object.values(j.query.pages)[0];if(p){box.innerHTML=(p.thumbnail?`<img src="${esc(p.thumbnail.source)}" alt="${esc(p.title)}" style="width:100%;border-radius:10px;margin:10px 0">`:"")+`<p>${esc(p.extract||"")}</p><small style="color:var(--mut)">Wikipedia (${l}): <a href="https://${l}.wikipedia.org/wiki/${encodeURIComponent(p.title)}" target="_blank" rel="noopener" style="color:inherit">${esc(p.title)}</a> · CC BY-SA</small>`;return}}catch(e){}}box.textContent=""}
+function openW(title){cur=-1;const q=encodeURIComponent(title);$("cd").hidden=false;$("cd").innerHTML=`<button id="x" aria-label="Close" onclick="closeC()">×</button><h2>${esc(title)}</h2><p style="margin:8px 0"><span class="st" style="color:#8a8fb0">${U.nr[L]}</span></p><p style="color:var(--mut);font-size:14px">${U.wd[L]}</p><div id="wk"></div><div class="act"><button class="go" onclick="speak($('wk').innerText)">🎧 ${U.ls[L]}</button><button onclick="speechSynthesis&&speechSynthesis.cancel()">⏹ ${U.sp[L]}</button><a href="https://www.youtube.com/results?search_query=${q}+explained" target="_blank" rel="noopener">🎬 ${U.vd[L]}</a><a href="https://www.google.com/search?q=${q}+evidence" target="_blank" rel="noopener">🔎 ${U.rs[L]}</a></div>`;wk(title,$("wk"))}
+async function disc(q){const o=$("do");o.textContent="…";try{const u="https://en.wikipedia.org/w/api.php?format=json&origin=*&action=query&"+(q?`list=search&srlimit=30&srsearch=${encodeURIComponent(q+" conspiracy theory")}`:"list=categorymembers&cmtitle=Category:Conspiracy_theories&cmtype=page&cmlimit=100"),j=await(await fetch(u)).json(),a=q?j.query.search:j.query.categorymembers;o.innerHTML=a.map(x=>`<button class="row" data-t="${esc(x.title)}"><span>🔭 ${esc(x.title)}</span><span class="st" style="color:#8a8fb0">${U.nr[L]}</span></button>`).join("");o.querySelectorAll("button").forEach(b=>b.onclick=()=>openW(b.dataset.t))}catch(e){o.textContent="Internet?"}}
+$("q").onkeydown=e=>{if(e.key=="Enter")disc(e.target.value.trim())};$("qb").onclick=()=>disc($("q").value.trim());
+let ld=0;if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+/* 3D globe */
+const g=$("g"),R=new THREE.WebGLRenderer({antialias:true,alpha:true}),cv=R.domElement;
+const Sc=new THREE.Scene(),C=new THREE.PerspectiveCamera(45,1,.1,100);C.position.z=3.4;
+const G=new THREE.Group();Sc.add(G);G.rotation.x=.3;
+G.add(new THREE.Mesh(new THREE.SphereGeometry(1,64,48),new THREE.MeshBasicMaterial({color:0x101a45})));
+G.add(new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.SphereGeometry(1.003,36,18)),new THREE.LineBasicMaterial({color:0x4a5ab0,transparent:true,opacity:.5})));
+Sc.add(new THREE.Mesh(new THREE.SphereGeometry(1.14,48,32),new THREE.MeshBasicMaterial({color:0x2ec4b6,transparent:true,opacity:.1,side:THREE.BackSide})));
+const sg=new THREE.BufferGeometry(),sv=[];for(let i=0;i<500;i++){const a=Math.random()*6.28,b=Math.acos(2*Math.random()-1),r=20;sv.push(r*Math.sin(b)*Math.cos(a),r*Math.cos(b),r*Math.sin(b)*Math.sin(a))}
+sg.setAttribute("position",new THREE.Float32BufferAttribute(sv,3));Sc.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:.06})));
+const lw=$("lw");
+const pins=D.map((t,i)=>{const ph=(90-t.la)*Math.PI/180,th=(t.lo+180)*Math.PI/180;
+const m=new THREE.Mesh(new THREE.SphereGeometry(.03,16,12),new THREE.MeshBasicMaterial({color:new THREE.Color(S[t.v][0])}));
+m.position.set(-1.01*Math.sin(ph)*Math.cos(th),1.01*Math.cos(ph),1.01*Math.sin(ph)*Math.sin(th));G.add(m);
+const b=document.createElement("button");b.className="lbl";b.onclick=()=>openC(i);lw.appendChild(b);t.el=b;return m});
+g.appendChild(cv);
+function rs(){const w=g.clientWidth,h=Math.round(innerHeight*.58);R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix()}
+addEventListener("resize",rs);rs();
+const zoom=f=>C.position.z=Math.max(1.6,Math.min(5.5,C.position.z*f));
+$("zi").onclick=()=>zoom(.8);$("zo").onclick=()=>zoom(1.25);
+const ptr=new Map();let px=0,py=0,pd=0;
+const dist=()=>{const [a,b]=[...ptr.values()];return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)};
+cv.onpointerdown=e=>{ptr.set(e.pointerId,e);cv.setPointerCapture(e.pointerId);px=e.clientX;py=e.clientY;if(ptr.size==2)pd=dist()};
+cv.onpointermove=e=>{if(!ptr.has(e.pointerId))return;ptr.set(e.pointerId,e);if(ptr.size==2){const d=dist();zoom(pd/d);pd=d;return}
+const k=.006*C.position.z/3.4;G.rotation.y+=(e.clientX-px)*k;G.rotation.x=Math.max(-1.3,Math.min(1.3,G.rotation.x+(e.clientY-py)*k));px=e.clientX;py=e.clientY};
+cv.onpointerup=cv.onpointercancel=e=>ptr.delete(e.pointerId);
+cv.onwheel=e=>{e.preventDefault();zoom(1+e.deltaY*.001)};
+const v3=new THREE.Vector3();
+(function a(t){requestAnimationFrame(a);if(!ptr.size&&tab==0&&cur<0)G.rotation.y+=.0018;
+const w=g.clientWidth,h=cv.clientHeight;
+pins.forEach((p,i)=>{p.scale.setScalar(1+.3*Math.sin(t/300+i));p.getWorldPosition(v3);const el=D[i].el,vis=v3.dot(C.position)>1.05;el.style.display=vis?"":"none";
+if(vis){const q=v3.clone().project(C);el.style.transform=`translate(${(q.x+1)/2*w}px,${(1-q.y)/2*h}px) translate(-50%,-130%)`}});
+R.render(Sc,C)})(0);
+document.querySelectorAll("footer button").forEach(b=>b.onclick=()=>{tab=+b.dataset.t;document.querySelectorAll("footer button").forEach(x=>x.classList.toggle("on",x==b));["s0","s1","s2","s3","s4"].forEach((s,i)=>$(s).hidden=i!=tab);if(tab==0)rs();if(tab==4&&!ld){ld=1;disc("")}});
+render();
+</script></body></html>
